@@ -2,7 +2,7 @@ import { z } from "zod";
 import { eq, desc } from "drizzle-orm";
 import { createRouter, publicQuery, adminQuery } from "../middleware";
 import { getDb } from "../queries/connection";
-import { contacts } from "../../db/schema";
+import { contacts } from "../../../db/schema";
 
 export const contactRouter = createRouter({
   submit: publicQuery

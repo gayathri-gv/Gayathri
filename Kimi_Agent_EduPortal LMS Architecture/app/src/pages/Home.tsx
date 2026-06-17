@@ -166,7 +166,7 @@ export default function Home() {
               Login
             </Button>
             <Button
-              className="bg-[#0A3AEC] text-white hover:bg-[#1D4ED8]"
+              className="bg-[#F59E0B] text-black hover:bg-[#D97706] font-medium"
               onClick={() => navigate("/login")}
             >
               Get Started
@@ -558,7 +558,7 @@ export default function Home() {
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
                 size="lg"
-                className="bg-[#0A3AEC] px-8 text-white hover:bg-[#1D4ED8]"
+                className="bg-[#F59E0B] px-8 text-black hover:bg-[#D97706] font-medium"
                 onClick={() => navigate("/login")}
               >
                 Get Started Free

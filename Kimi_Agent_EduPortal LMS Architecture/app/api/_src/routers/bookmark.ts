@@ -2,7 +2,7 @@ import { z } from "zod";
 import { eq, and, desc } from "drizzle-orm";
 import { createRouter, authedQuery } from "../middleware";
 import { getDb } from "../queries/connection";
-import { bookmarks, lectures, courses } from "../../db/schema";
+import { bookmarks, lectures, courses } from "../../../db/schema";
 
 export const bookmarkRouter = createRouter({
   list: authedQuery.query(async ({ ctx }) => {

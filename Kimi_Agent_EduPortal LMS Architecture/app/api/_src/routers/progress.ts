@@ -2,7 +2,7 @@ import { z } from "zod";
 import { eq, and, sql, desc } from "drizzle-orm";
 import { createRouter, authedQuery } from "../middleware";
 import { getDb } from "../queries/connection";
-import { progress, lectures, enrollments, courses } from "../../db/schema";
+import { progress, lectures, enrollments, courses } from "../../../db/schema";
 
 export const progressRouter = createRouter({
   get: authedQuery

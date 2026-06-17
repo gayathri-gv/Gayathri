@@ -2,7 +2,7 @@ import { z } from "zod";
 import { eq, and } from "drizzle-orm";
 import { createRouter, publicQuery, authedQuery } from "../middleware";
 import { getDb } from "../queries/connection";
-import { lectures, progress } from "../../db/schema";
+import { lectures, progress } from "../../../db/schema";
 
 export const lectureRouter = createRouter({
   listByCourse: publicQuery
