@@ -1,3 +1,4 @@
+import { handle } from "@hono/node-server/vercel";
 import app from "./_src/boot";
 
-export default app;
+export default handle(app);

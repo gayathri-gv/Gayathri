@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createRouter, publicQuery } from "../middleware";
+import { env } from "../lib/env";
 
 export const aiRouter = createRouter({
   chat: publicQuery
@@ -8,19 +9,37 @@ export const aiRouter = createRouter({
         message: z.string().min(1),
       })
     )
-    .mutation(async () => {
-      const responses = [
-        "That's a great question! In computer science, this relates to algorithmic thinking and problem decomposition. Let me break it down for you.",
-        "I can help with that! This concept is fundamental to understanding data structures. Think of it like organizing a library - you need a system.",
-        "Absolutely! When we look at this from a software engineering perspective, we need to consider time complexity, space complexity, and maintainability.",
-        "Great question! This is a core concept in modern web development. The key principles involve modularity, reusability, and clean architecture.",
-        "I see what you're asking! In database design, this relates to normalization and query optimization. Let me explain the best practices.",
-      ];
+    .mutation(async ({ input }) => {
+      const backendUrl = env.aiBackendUrl;
+      try {
+        const response = await fetch(`${backendUrl}/query`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            query: input.message,
+            relevance_threshold: 0.7,
+          }),
+        });
 
-      const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        if (!response.ok) {
+          const errText = await response.text();
+          console.error("FastAPI error response:", errText);
+          return {
+            response: "The AI Study Assistant encountered an error. Please verify the Gemini API key and backend configuration.",
+          };
+        }
 
-      return {
-        response: `${randomResponse}\n\nTo learn more about this topic, I recommend checking the related lectures in your course materials. The video lectures on this subject provide excellent visual explanations with practical examples.`,
-      };
+        const data = (await response.json()) as { response: string };
+        return {
+          response: data.response,
+        };
+      } catch (error) {
+        console.error("Failed to connect to FastAPI backend:", error);
+        return {
+          response: `The AI Study Assistant backend is offline. Please make sure the Python FastAPI server is running on ${backendUrl}.`,
+        };
+      }
     }),
 });

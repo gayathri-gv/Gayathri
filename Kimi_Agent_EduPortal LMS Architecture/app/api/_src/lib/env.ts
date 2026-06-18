@@ -16,4 +16,5 @@ export const env = {
   kimiAuthUrl: required("KIMI_AUTH_URL"),
   kimiOpenUrl: required("KIMI_OPEN_URL"),
   ownerUnionId: process.env.OWNER_UNION_ID ?? "",
+  aiBackendUrl: process.env.AI_BACKEND_URL || "http://127.0.0.1:8000",
 };
